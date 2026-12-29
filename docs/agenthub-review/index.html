@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentHub · 中瑞智能体工作台产品需求文档</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;color:#172e43;background:#f4f7fa;font:15px/1.75 "Microsoft YaHei",sans-serif}aside{position:fixed;inset:0 auto 0 0;width:236px;background:#112d43;color:white;padding:30px 18px;overflow:auto}strong.logo{font:700 25px Arial;display:block;margin:0 10px 5px}aside small{color:#a7c5d5;margin-left:10px}nav{margin-top:27px}nav a{display:block;text-decoration:none;color:#d9e5ed;padding:8px 10px;border-radius:5px;font-size:14px}nav a:hover,nav a.active{background:#214961;color:white}nav b{color:#70cfc7;margin-right:13px;font:13px monospace}main{max-width:1340px;margin-left:236px;padding:38px 5vw 80px}header,section{padding:26px 32px;border:1px solid #dce5ec;background:white;margin-bottom:20px;border-radius:10px}header{border-top:4px solid #10776f}h1,h2,h3{line-height:1.4;margin:0 0 14px}h1{font-size:30px}h2{font-size:22px}h3{font-size:17px;margin-top:24px}p{margin:10px 0}em{font:600 13px Arial;color:#08746d;letter-spacing:1px}table{border-spacing:0;width:100%;font-size:14px;margin:16px 0 8px;line-height:1.65}th,td{padding:10px 13px;text-align:left;border-bottom:1px solid #e3ebef;vertical-align:top;overflow-wrap:anywhere}th{background:#eef4f8}td:first-child{color:#155776;font-weight:600;width:20%}figure{margin:18px 0;background:#edf8f6;padding:15px 19px;border-left:3px solid #16847b}label{display:inline-grid;margin:4px 12px 10px 0;font-size:13px;color:#415b70}select,button{font:inherit;padding:8px;background:white;border:1px solid #b6cad6;border-radius:4px;color:#183b53}button{cursor:pointer}output{display:block;font-weight:bold;color:#086659}output.deny{color:#9d4220}a{color:#156694}li{margin:6px 0}ol{padding-left:22px}footer{font-size:14px}footer a{margin-right:16px}@media(max-width:900px){aside{position:static;width:auto;padding:16px}nav{display:flex;overflow:auto;margin-top:10px}nav a{white-space:nowrap}main{margin:0;padding:12px}section,header{padding:16px;overflow:auto}table{min-width:590px}h1{font-size:24px}}@media print{aside,button,footer{display:none}main{margin:0;padding:0}section,header{border:0;padding:8px}tr,figure,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}body{background:white;font-size:12px}table{font-size:11px;min-width:0}}
+</style></head><body>
+<aside><strong class="logo">AgentHub</strong><small>中瑞智能体工作台 · PRD</small><nav><a href="#scope"><b>01</b>产品范围与职责</a><a href="#resources"><b>02</b>资源中心与直连接入</a><a href="#access"><b>03</b>身份、授权与审批</a><a href="#tools"><b>04</b>MCP 服务与业务 API</a><a href="#data"><b>05</b>智能问数</a><a href="#ops"><b>06</b>智能运维</a><a href="#kb"><b>07</b>知识库</a><a href="#cost"><b>08</b>用量、成本与审计</a><a href="#accept"><b>09</b>交付顺序与验收门槛</a></nav></aside>
+<main><header><em>PRODUCT REQUIREMENTS　 /　 V0.1　 ·　 评审稿</em>
+<h1>中瑞智能体工作台</h1>
+<p>让员工和业务系统在自己的权限范围内查询业务数据、阅读源代码、检索知识和调查故障。资源负责人只需登记一次连接，分别批准各模块的用途与可见范围。</p>
+<h3>交互原型</h3>
+<p><a href="prototype.html#home">个人工作台</a>　<a href="prototype.html#data">智能问数</a>　<a href="prototype.html#ops">智能运维</a>　<a href="prototype.html#kb">知识库</a>　<a href="prototype.html#mcp">MCP 服务管理</a>　<a href="prototype.html#access">资源与权限</a></p>
+<p>在同一页面切换模块可保留本次操作。试着从 MCP 服务管理扫描并发布库存查询，再到工作台申请，回服务管理审批后执行查询。</p>
+<button onclick="window.print()">打印 / 导出 PDF</button></header>
+<section id="scope"><h2>产品范围与职责</h2>
+<p>首批用三个问题验收。仓库负责人问“上月本仓出库量是多少”，研发问“网关为什么启动失败”，员工问“仓储盘点流程怎么走”。每次输出都应说明依据、时间和可核查的来源。</p>
+<table><tr><th>入口</th><th>负责内容</th><th>使用者</th></tr>
+<tr><td>AI 网关</td><td>签发与停用 Key、身份绑定、统一入口、额度预占、请求日志、模型代理、计费和对账</td><td>平台、财务</td></tr>
+<tr><td>AgentHub</td><td>统一资源中心、服务目录、授权、MCP 与 API 执行、任务、知识索引、问数和运维调查</td><td>资源负责人、工具开发者、员工</td></tr>
+<tr><td>业务系统</td><td>员工业务权限、对象范围、审批及原始业务规则。直读场景提供可执行的数据范围或授权视图</td><td>业务负责人</td></tr>
+<tr><td>客户端</td><td>WorkBuddy、其他 MCP 客户端、企业应用和本地技能包发起请求，个人无需建立虚拟业务系统</td><td>员工、系统、客户应用</td></tr></table>
+<h3>后台菜单</h3><p>我的工作台（连接、技能、任务、用量） · 资源中心（资源、凭据、绑定、同步） · 服务中心（MCP、API、工具版本） · 权限与审批 · 智能问数 · 智能运维 · 知识库 · 执行审计。菜单可见与数据访问分别鉴权。</p></section>
+<section id="resources"><h2>资源中心与直连接入</h2>
+<figure>入口连接代表“谁在用”，资源连接代表“去哪里读”。模块通过受控的数据库驱动或 GitLab 适配器直读，同一执行逻辑也能作为 MCP 工具对外发布。内部任务无需绕行外部 MCP 端点。</figure>
+<h3>R01　资源登记与生命周期</h3>
+<p>创建资源时填写编码、类型、所属业务系统、环境、敏感级别、负责人、网络执行节点、连接参数、凭据引用、超时和健康检查。公共资源可关联多个系统。资源编码稳定，环境独立。源地址、账号和密码不写入模块代码或技能包。</p>
+<table><tr><th>资源类型</th><th>专属配置</th><th>允许的访问方式</th></tr>
+<tr><td>业务数据库</td><td>MySQL / PostgreSQL、主机端口、库、Schema、只读副本、TLS、连接池上限</td><td>元数据、受控视图、指标查询、增量采集。生产优先只读副本，显示复制延迟</td></tr>
+<tr><td>GitLab</td><td>实例地址、项目 ID、允许的分支或标签、目录、文件类型、单文件大小</td><td>项目只读令牌或用户委托。通过 API 读目录、文件、提交与差异。大仓可用隔离只读镜像，按提交 SHA 固定版本</td></tr>
+<tr><td>Jenkins、日志、监控</td><td>文件夹与任务、日志项目、服务标签、环境、时间窗</td><td>读取构建状态、脱敏日志、镜像摘要、告警和指标。触发构建与变更部署单独审批</td></tr>
+<tr><td>文档、对象存储</td><td>空间、目录前缀、来源权限、解析格式、同步计划</td><td>按目录同步、增量读取、删除同步，引用查看沿用来源权限</td></tr>
+<tr><td>业务 API、已有 MCP</td><td>固定端点、协议、认证、操作白名单、版本、超时</td><td>调用已发布的接口及工具。保留上游业务校验</td></tr></table>
+<p>草稿 → 测试连通性 → 预览可访问元数据 → 负责人批准 → 启用。测试结果分别显示网络、认证、授权范围与耗时，默认不回显样本正文。连接修改生成新版本，先验证再切换，失败可回退。停用后拒绝新调用并暂停同步；被引用时展示依赖清单，解除后才能删除。</p>
+<h3>R02　凭据与运行隔离</h3>
+<p>凭据由服务端密钥存储托管，只展示引用、用途和到期时间。按环境及用途拆分最小权限账号。共享连接定义可为问数、运维、采集指定不同凭据。执行节点按获批网络范围访问，连接池按资源版本和身份隔离，归还前清理会话。轮换时验证新凭据并排空旧连接。操作日志和异常信息必须脱敏。</p>
+<h3>R03　模块绑定</h3>
+<p>模块配置页选择资源、用途、范围、运行主体、限额和生效时间。绑定关系支持多对多。保存前展示最终有效权限和受影响任务。以下均为配置示例。</p>
+<table><tr><th>资源</th><th>智能问数</th><th>智能运维</th><th>知识库</th></tr>
+<tr><td>仓储生产只读库</td><td>出库汇总视图，按员工授权仓过滤</td><td>任务状态视图，仅错误码与时间</td><td>仅已发布作业规范视图，按版本增量同步</td></tr>
+<tr><td>网关 GitLab 项目</td><td>默认关闭</td><td>读取部署提交的应用代码与迁移脚本</td><td>仅同步获批 docs 目录，排除配置及密钥文件</td></tr>
+<tr><td>网关 Jenkins</td><td>关闭</td><td>只读指定项目的构建与发布记录</td><td>关闭</td></tr></table>
+<p>允许直接查询结构化数据、代码与技术状态。遇到动态业务审批、无法可靠表达的行权限或业务写入，调用原系统受控 API。没有可执行的授权边界时禁止直读。资源绑定只给模块内部使用，发布为通用 DBMCP、GitMCP 需单独审批。</p></section><section id="access"><h2>身份、授权与审批</h2>
+<h3>P01　个人与系统接入</h3>
+<p>第一阶段使用网关个人服务 Key，绑定员工、环境和连接。员工在“我的连接”申请服务，资源负责人审批，个人在 WorkBuddy 配置远程 MCP 地址和个人凭据。本地技能包只定义步骤。不同客户端可分开撤销，共享人员额度。第二阶段接公司登录、短期令牌、续期、离职撤权与敏感操作二次确认。首阶段同样检查人员在职状态，查不到当前状态时拒绝受限调用。</p>
+<p>系统服务 Key 绑定应用，代员工操作还需可验证的短期委托。自动任务使用独立服务身份，禁止把个人请求降级为机器请求。外部客户使用单独租户和发布清单，默认关闭企业内部库、代码、运维和内部知识。网关 Key 仅引用 key_id，轮换时连接、授权和累计用量保持连续。</p>
+<h3>P02　谁可以批准什么</h3>
+<table><tr><th>角色</th><th>可以做</th><th>限制</th></tr>
+<tr><td>平台管理员</td><td>建连接、配置执行节点、停用资源、轮换密钥</td><td>管理权限不自动获得读数据权</td></tr>
+<tr><td>资源负责人</td><td>审批模块用途、人员与系统范围、生产环境和导出权限</td><td>申请人不能审批自己的申请，扩大范围重新审批</td></tr>
+<tr><td>模块负责人</td><td>选用已批准资源、发布指标与工具、管理采集计划</td><td>不能自行扩大连接底层权限</td></tr>
+<tr><td>员工与服务主体</td><td>使用获批服务、查看本人记录</td><td>按部门、用户组、个人或系统授予，显式拒绝优先</td></tr>
+<tr><td>审计与财务</td><td>按授权范围查看事件和用量</td><td>默认隐藏正文、原始参数和敏感字段</td></tr></table>
+<p>每次执行同时匹配租户、环境、主体、连接、工具、模块绑定、资源和动作。不同授权记录不能拼接出额外权限。数据范围由受信来源实时提供，仓库、部门、项目和路径等参数只能收窄范围。撤权后新请求立即拒绝，排队任务开始、长任务取数、导出和回放前重新校验。跨库组合、导出和批量同步独立审批。</p>
+<h3>权限演示 · 本地示例数据</h3>
+<p>选择调用身份和资源，查看本次请求能否执行。演示只在浏览器内计算示例规则。</p>
+<div id="demo"><label>调用主体<select id="actor"><option>仓库主管 · 个人</option><option>研发人员 · 个人</option><option>知识同步任务</option></select></label>
+<label>调用模块<select id="module"><option>智能问数</option><option>智能运维</option><option>知识库采集</option></select></label>
+<label>请求资源<select id="target"><option>仓储库 · 出库汇总</option><option>GitLab · 应用代码</option><option>GitLab · 文档目录</option><option>仓储库 · 作业规范</option></select></label>
+<label>授权状态<select id="state"><option>有效</option><option>已撤权</option><option>额度耗尽</option></select></label>
+<figure><output id="decision" aria-live="polite"></output></figure></div></section>
+<section id="tools"><h2>MCP 服务与业务 API</h2>
+<p><b>M01 服务发布。</b> 选择连接，扫描 Swagger / OpenAPI 或上游 MCP 清单，生成工具草稿。配置输入输出、读写级别、参数限制、资源绑定、计量项、超时和负责人。试调、差异评审、发布、停用与回滚均留痕。上游新增接口默认隐藏。</p>
+<p><b>M02 调用。</b> 网关验 Key → AgentHub 识别连接 → tools/list 过滤工具 → tools/call 重新鉴权 → 网关预占额度 → 受控执行 → 结算回执。资源地址、凭据和身份由服务端解析。会话与分页游标绑定主体。API、MCP 和模块内调执行同一套资源校验。</p>
+<p><b>M03 技能。</b> 技能包记录版本、依赖工具、申请范围和使用说明，发布时检查凭据泄漏。安装后显示缺失权限和申请入口。首批只读。后续敏感操作须在业务端确认，确认单绑定主体、参数摘要、有效期和幂等号。</p></section>
+<section id="data"><h2>智能问数</h2>
+<p><b>D01 语义建模。</b> 选择一至多个获批数据源，采集元数据，生成指标、维度、关联键和口径候选。业务负责人确认时间字段、去重、单位、粒度、组织范围和适用账期后发布。绑定版本变化时检查依赖，字段失效则暂停受影响指标。</p>
+<p><b>D02 查询执行。</b> 自然语言 → 补问歧义 → 选择已发布指标 → 生成逻辑计划 → 注入强制数据范围 → 编译参数化查询 → 只读执行 → 结果与引用。限制表列、扫描量、行数、时间和并发，普通用户不能透传 SQL。缺少仓范围时拒绝，禁止默认全仓。</p>
+<p><b>D03 跨库。</b> 各库先按同一主体授权独立过滤和聚合，再按批准的关联键与粒度合并。校验一对多重复、口径、币种和数据截止时间。来源失败时标明缺失并停止计算依赖它的合计。返回指标口径、来源、范围、数据时间和追踪号，导出需单独授权。</p>
+<figure>验收用例：主管只获 A 仓授权，问“上月所有仓出库量”，结果注明仅含 A 仓并与业务报表核对。指定 B 仓时拒绝。切换数据源后仍执行相同权限校验。</figure></section>
+<section id="ops"><h2>智能运维</h2>
+<p><b>O01 服务档案。</b> 按应用与环境关联 GitLab 项目、Jenkins 任务、部署平台、日志、监控和诊断视图。记录当前部署版本的证据来源。测试与生产分开授权。</p>
+<p><b>O02 调查。</b> 手动提问或告警触发，同一事件合并。先查时间窗、影响、变更和指标，再按异常读取相关提交、代码片段和诊断结果。设置最大轮数、时间和成本。日志与代码先脱敏，排除密钥、环境配置和未批准目录。分支先解析为提交 SHA，目录遍历、符号链接和子模块不得绕过路径限制。</p>
+<p><b>O03 报告。</b> 展示事实、证据链接、采集时间、推断与待验证项。对代码和日志中的指令均按普通内容处理。首批只读，处置通过原审批渠道执行。反馈审核后可进入受限知识库。</p>
+<figure>验收用例：数据库已到 0027，Pod 报版本过高。比较迁移文件、构建提交、推送摘要、实际 Pod imageID 和就绪结果。只有构建记录时明确标注“运行版本待核实”。</figure></section>
+<section id="kb"><h2>知识库</h2>
+<p><b>K01 来源。</b> 文件上传、对象目录、GitLab 文档和数据库视图独立配置。库表采集映射主键、标题、正文、版本、更新时间、删除标识和权限引用。只采集业务负责人批准的内容，实时业务数值经问数查询。</p>
+<p><b>K02 同步。</b> 预览 → 解析 → 内容去重 → 分块 → 建索引 → 校验 → 切换。数据库使用更新时间与主键联合水位，Git 按提交差异同步。发布成功才推进水位。重试幂等。处理删除、改名和定期全量校对，失败保留上一可读版本。来源撤权必须优先屏蔽，随后清理向量、缓存与派生内容。</p>
+<p><b>K03 检索。</b> 采集账号与阅读者分开。按租户、主体、来源 ACL 在关键词和向量召回前限制候选，派生摘要继承全部来源约束。无法确定可见范围的内容隔离待审。返回片段、文档版本、引用与更新时间，打开引用、历史回放和下载时重新验权。</p>
+<figure>验收用例：同步任务能读整个批准目录。员工只能检索其有权阅读的文件。移出用户组后，旧引用和缓存不得泄露正文。</figure></section><section id="cost"><h2>用量、成本与审计</h2>
+<p>网关管理人员、应用、连接、服务、工具的频率、次数和金额。AgentHub 管理资源并发、最大行数、返回字节、执行时长、同步窗口和任务步数。按最先触达的硬限制拒绝，返回限制维度和恢复时间。预占、确认、释放和超时核对均按业务执行号去重。</p>
+<table><tr><th>场景</th><th>计量规则</th><th>归属</th></tr>
+<tr><td>本地技能调用三次工具</td><td>按三次独立执行记录。初始化和发现仅计请求频率</td><td>个人跨连接共享额度</td></tr>
+<tr><td>问数内部读取两库</td><td>一次问数产品调用，两个资源读取子事件。模型和读取成本归集到父调用，套餐内不重复扣费</td><td>发起人员或系统</td></tr>
+<tr><td>知识库定时同步</td><td>按批次记录文档、字节、向量化 Token 和耗时，失败重试记录实际成本</td><td>知识库所属应用或成本中心</td></tr>
+<tr><td>运维调查</td><td>按案件归集工具、模型与重试成本，超限停止并保留已获证据</td><td>发起主体，自动告警归服务团队</td></tr></table>
+<p>根请求和子事件共享追踪号。AgentHub 记录主体、连接、工具版本、资源版本、授权原因、脱敏参数摘要、读行数、耗时和结果；网关记录价格版本、预占与结算状态。内部记成本，外部按合同收费。失败已产生的成本保留，未知结果转待核对，回执重放不重复扣款。正文及凭据默认不入审计记录。</p></section>
+<section id="accept"><h2>交付顺序与验收门槛</h2>
+<table><tr><th>批次</th><th>交付</th><th>可复验结果</th></tr>
+<tr><td>A · 接入基础</td><td>个人服务 Key、系统委托、资源登记、审批、只读 DB 与 GitLab、MCP 发现、计量</td><td>两名员工目录不同，手工指定未授权工具被拒。轮换 Key 后额度连续。并发争用最后一次额度仅放行一次</td></tr>
+<tr><td>B · 三个应用</td><td>问数指标、运维调查、知识同步与检索、业务 API 发布</td><td>通过 D、O、K 示例。更换账号无需修改模块代码。连接停用后新请求与排队任务均停止访问</td></tr>
+<tr><td>C · 身份与运营</td><td>统一登录、短期令牌、撤权联动、敏感动作确认、外部客户试点</td><td>调岗、离职、租户隔离、超时补记和账单重放通过。确认单改参或过期均拒绝</td></tr></table>
+<h3>评审待定</h3><ol><li>数据负责人确认首批仓储授权视图、生产只读副本和可复用的员工范围接口。</li><li>研发与运维确认 GitLab 项目、可读路径、部署证据接口及各环境网络节点。</li><li>信息安全与财务确认凭据托管、日志留存、数据出域、成本中心和预算。生产开放前用真实权限样本验收。</li></ol>
+<p>设计参考 AgentWong 的 data_intelligence 查询计划与只读执行、ops_assistant 有限轮次调查、knowledge_base 增量入库与引用检索。本文描述产品需求，示例资源和授权均为评审数据。</p></section>
+<footer><a href="../../AgentHub接入授权与用量方案.md">接入授权专项方案</a><a href="../../AgentHub与AI网关二期设计计划.md">跨项目设计计划</a><a href="#scope">返回顶部 ↑</a></footer>
+</main><script>
+const sections=[...document.querySelectorAll('section')];
+const links=[...document.querySelectorAll('nav a')];
+function highlight(){
+ const last=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+ const current=last?sections.length-1:Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=80));
+ links.forEach((a,i)=>a.classList.toggle('active',i===current));
+}
+addEventListener('scroll',highlight);highlight();
+const rules={'00':'允许 · 仅返回本人获批仓库的汇总数据','11':'允许 · 固定提交版本，仅可读批准的应用目录','22':'允许 · 仅同步获批文档，保留来源权限','23':'允许 · 仅读作业规范视图中的已发布记录'};
+function decide(){
+ const [a,m,t,s]=[...document.querySelectorAll('select')].map(e=>e.selectedIndex);
+ const out=document.querySelector('output');
+ out.textContent=s===1?'拒绝 · 授权已撤销':a!==m?'拒绝 · 主体未获该模块权限':!rules[''+m+t]?'拒绝 · 模块未绑定该资源':s===2?'拒绝 · 已达到调用额度':rules[''+m+t];
+ out.classList.toggle('deny',out.textContent.startsWith('拒绝'));
+}
+document.querySelector('#demo').addEventListener('change',decide);decide();
+</script></body></html>

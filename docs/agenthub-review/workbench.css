@@ -1,0 +1,55 @@
+body{--ink:#142f42;--mint:#087b70;--line:#e1e8ee;--muted:#567082;--rail:214px;margin-left:var(--rail);background:#f3f6f8;color:var(--ink);font:14px/1.65 "Microsoft YaHei",Arial,sans-serif}
+[hidden]{display:none!important}
+.rail{background:#102b40;position:fixed;inset:0 auto 0 0;width:var(--rail);padding:0 15px;color:white;display:flex;flex-direction:column;overflow:auto}
+.brand{display:flex;align-items:center;font:700 22px Arial;padding:24px 9px 34px;gap:10px}
+.brand span{color:#6be2cb;font-size:30px}
+.rail a{color:#d4e2eb;padding:12px;display:flex;gap:14px;border-radius:7px;align-items:center;margin:3px 0;text-decoration:none}
+.rail a:hover,.rail a[aria-current]{background:#214962;color:white}
+.rail a[aria-current]{box-shadow:inset 3px 0 #6be2cb}
+.rail svg{width:19px;height:19px;stroke:#a2cfda;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.rail .back{margin-top:auto;padding-block:24px;color:#92c2d2}
+.rail small{display:block;color:#87a4b6;margin:22px 12px 8px;font-size:12px}
+.top,.inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top{padding:13px 3vw;background:white;border-bottom:1px solid var(--line);color:var(--muted);justify-content:space-between}
+.top select{width:auto;font-size:13px}.avatar{background:#d7eeea;color:#076c62;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+main{max-width:1460px;padding:28px 3vw 60px}h1{font-size:26px;letter-spacing:.5px}h2{font-size:17px;margin:0}
+section{padding:22px;margin-top:18px;border-radius:10px;border-color:var(--line);box-shadow:0 2px 3px #16394c03}
+#access section{margin-top:0}a{color:#087568;text-decoration:none}a:hover{text-decoration:underline}
+button,.btn{line-height:1.5;font-size:14px;border:1px solid #cbd7e0;border-radius:6px;background:white;color:#20465b;padding:7px 13px;display:inline-block}
+.btn:hover{background:#e6f6f3;text-decoration:none}
+button.primary,.btn.primary{background:#08766b;color:white;border-color:#08766b}
+button.primary:enabled:hover,.btn.primary:hover{background:#075e55;color:white}button:focus-visible,a:focus-visible{outline:3px solid #44a99b;outline-offset:2px}
+button.plain{color:#07756b;border:0;padding:5px;background:none}
+input,select,textarea{background:white;font:inherit;border:1px solid #c6d4dd;padding:9px 10px;border-radius:6px;color:inherit;max-width:100%}
+textarea{width:100%;resize:vertical}small,.muted{color:var(--muted);font-size:13px}
+#app .columns{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(275px,1fr);gap:18px}
+.tilegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:block;position:relative;color:inherit;padding:22px;margin-top:18px;background:white;border:1px solid var(--line);border-radius:10px}
+.tile:hover{text-decoration:none;border-color:#5db5a7}.tile svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6}
+.tile .icon{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;color:#00766a;background:#dcf4ee}
+.tile:nth-child(2) .icon{color:#3362ae;background:#e5efff}.tile:nth-child(3) .icon{color:#7956a2;background:#f0eafd}
+.tile h2{margin:14px 0 4px}.tile i{position:absolute;right:20px;top:22px;font:24px Arial;color:#72939f}
+.row{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.row:last-child{border:0;padding-bottom:0}
+.row small{display:block;margin-top:3px}
+.pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#e1f5ef;color:#086455;white-space:nowrap}
+.pill.idle{background:#edf1f6;color:#536477}.pill.bad{background:#fff0df;color:#99491d}
+#app table{min-width:580px;margin-top:14px}#app td,#app th{padding:12px 10px}#app td:last-child{white-space:nowrap}
+#app .fields{margin-bottom:0}.inline>input,.inline>select{width:auto;flex:1;min-width:120px}
+#app .detail{border-radius:6px;background:#f2f7fa}
+#popup{width:min(560px,94vw);max-height:88vh;color:inherit;padding:22px}
+#popup p{overflow-wrap:anywhere}#popup .bar{margin-bottom:12px}#popup button{flex-shrink:0}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:12px 24px;background:#12394b;color:white;border-radius:8px;z-index:3;width:max-content;max-width:90vw}
+.value{font:600 32px/1.45 Arial;letter-spacing:-1px}
+meter{display:block;width:100%;height:16px;margin:6px 0;accent-color:var(--mint)}
+meter::-webkit-meter-optimum-value{background:var(--mint)}
+.chart{display:flex;gap:6%;align-items:flex-end;height:230px;padding:26px 5% 0;margin:15px 0 34px;border-bottom:1px solid #90a7b5;background:repeating-linear-gradient(0deg,transparent 0 56px,#eff3f5 56px 57px)}
+.chart div{position:relative;flex:1;background:#27988d;border-radius:4px 4px 0 0;text-align:center}
+.chart span,.chart small{position:absolute;width:100%;left:0;top:-24px}.chart small{top:calc(100% + 4px)}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}summary{cursor:pointer;color:#096b63}
+#app .lead{background:linear-gradient(110deg,#10344a,#16595e);color:white;border:0;padding:26px}
+.lead small{color:#c0e5e2}.lead a{color:#d9fffa;text-decoration:underline}
+#app p,#app label{overflow-wrap:anywhere}fieldset{border:1px solid var(--line);margin:14px 0;padding:14px;border-radius:6px}
+#popup label.inline{flex-direction:row}input[type=checkbox]{width:auto;accent-color:#08766b}
+@media(max-width:1070px){#app .columns{grid-template-columns:minmax(0,1fr);gap:0}.top>span{display:none}.tile{padding:16px}}
+@media(max-width:850px){body{margin:0}.rail{position:static;width:100%;padding:6px 12px;display:block}.brand{display:inline-flex;font-size:18px;padding:0 8px}.rail .back{float:right;font-size:13px;padding:6px}.rail small,.rail svg,.avatar{display:none}#pages{display:flex;overflow-x:auto;white-space:nowrap}.rail a{padding:9px}.top{padding:10px 15px}main{padding:18px 14px}.tilegrid{gap:8px}.tile i{display:none}h1{font-size:22px}}
+@media(max-width:600px){.tilegrid{grid-template-columns:1fr;gap:0}.tile{margin-top:10px;padding:12px}.tile .icon{float:left;margin:3px 12px 0 0}.tile h2{margin:0}.tile i{display:block}.inline,.bar{gap:8px}section,#app .lead{padding:16px}#app .fields{grid-template-columns:1fr}.top small{width:100%}#app .bar>*{min-width:0;overflow-wrap:anywhere}.chart span{font-size:12px}.row{padding:12px 0}}

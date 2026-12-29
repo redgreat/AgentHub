@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentHub · 智能体工作台</title>
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#173449;font:15px/1.65 "Microsoft YaHei",sans-serif}
+header{background:#112d43;color:white}header div,main{max-width:1240px;margin:auto;padding:0 32px}header div,.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header div{min-height:66px;padding-block:12px}strong{font:bold 22px Arial;margin-right:22px}a{color:#bcf1e7}h1{font-size:25px;margin:0}h2{font-size:18px;margin:0 0 14px}p{margin:6px 0}main{padding-block:30px}
+small,.hint{color:#50687a;font-size:14px}.grid{display:grid;grid-template-columns:285px minmax(0,1fr);gap:20px;margin:22px 0}
+section,aside{background:white;border:1px solid #d8e2ea;border-radius:9px;padding:22px;min-width:0}aside{align-self:start;padding:18px}
+button,select,input{font:inherit;border-radius:5px;border:1px solid #bacbd6;background:white;color:#15364a;padding:7px 12px}
+button{cursor:pointer}button:hover:not(:disabled){border-color:#137b71;color:#09665d;background:#f2fcfa}
+button:disabled{cursor:default;opacity:.5}button.primary{background:#086d65;color:white;border-color:#086d65}
+button.warn{color:#a03c22}button.current{background:#eaf7f4;border-color:#208579}
+#list button{display:block;text-align:left;width:100%;margin:9px 0;overflow-wrap:anywhere}#list small{display:block}
+nav,.actions{display:flex;gap:10px;flex-wrap:wrap}nav{border-bottom:1px solid #dce6ed;margin:0 0 18px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px}nav .current{color:#06665d;background:white}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:#365365}input,select{min-width:0;width:100%}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}
+.actions{margin-top:18px}.detail{background:#f3f7fa;padding:13px 16px;margin:14px 0;overflow-wrap:anywhere}
+output{display:block;padding:12px 15px;border-left:4px solid #08766b;background:#e8f7f3;margin-top:18px;overflow-wrap:anywhere}
+output:empty{display:none}output.fail{background:#fff3ea;border-color:#ae4e24}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}td,th{padding:10px;border-bottom:1px solid #dee8ee;text-align:left;overflow-wrap:anywhere}th{background:#f3f7fa}td:first-child{white-space:nowrap}td:nth-child(3){max-width:230px}
+dialog{border:1px solid #bdceda;border-radius:10px;padding:24px;width:min(480px,94vw)}dialog::backdrop{background:#102e4260}dialog label{margin-top:12px}
+@media(max-width:800px){.grid,.fields{grid-template-columns:1fr}main,header div{padding:14px}section,aside{padding:14px}nav{gap:0}nav button{font-size:14px;padding:7px}}
+</style><link rel="stylesheet" href="workbench.css"></head>
+<body>
+<div class="rail">
+<div class="brand"><span>◈</span> AgentHub</div>
+<div id="pages" role="navigation" aria-label="主菜单"></div>
+<a class="back" href="index.html">←　产品需求文档</a>
+</div>
+<div class="top">
+<span>中瑞智能体工作台　/　<span id="heading"></span></span>
+<div class="inline"><small>模拟数据 · 刷新重置</small>
+<select aria-label="当前个人连接" id="identity"></select>
+<button id="reset">重置示例</button><b class="avatar">林</b></div>
+</div>
+<main id="app"></main>
+<main id="access" hidden>
+<h1>资源与权限</h1>
+<p class="hint">仅使用示例配置，请勿输入真实密钥。WorkBuddy 已获样例资源授权，可切换 CLI 走完申请与审批流程。</p>
+<div class="grid">
+<aside><div class="bar"><b>资源中心</b><button id="add">＋ 登记资源</button></div><div id="list"></div>
+<p class="hint">同一资源可以绑定多个模块。每个模块独立申请，连接停用影响该资源的所有模块。</p></aside>
+<section><nav id="tabs">
+<button>模块绑定</button><button>个人申请</button><button>负责人审批</button><button>调用验证</button>
+</nav>
+<div class="bar"><b id="role"></b><small id="status"></small></div>
+<p id="summary" class="detail"></p>
+<label>模块与可申请范围<select id="scope"></select></label>
+<div id="panel"></div>
+<output aria-live="polite" id="notice"></output>
+</section></div>
+<section><div class="bar"><h2>审批与调用记录</h2><small id="usage"></small></div>
+<div class="scroll"><table><thead><tr><th>序号</th><th>操作主体</th><th>资源 / 模块</th><th>动作</th><th>结果</th><th>用量变化</th></tr></thead><tbody id="audit"></tbody></table></div>
+</section></main>
+<dialog id="editor"><form id="register"><h2>登记测试资源</h2>
+<label>资源名称<input name="name" maxlength="36" required placeholder="例如 订单只读库"></label>
+<label>类型<select name="type"><option>MySQL</option><option>PostgreSQL</option><option>GitLab</option><option>Jenkins</option></select></label>
+<label>示例连接标识<input name="host" maxlength="60" required pattern="[a-zA-Z0-9.]{1,60}" placeholder="orders.example.com"></label>
+<label>凭据引用<select name="secret"><option>测试只读凭据</option><option>过期凭据（失败示例）</option></select></label>
+<p id="formError" role="alert"></p><div class="actions"><button class="primary">模拟测试并登记</button><button type="button" id="close">取消</button></div></form></dialog>
+<script>
+const el=id=>document.getElementById(id);
+const catalog={
+ db:[['智能问数','出库汇总视图 · A 仓','上月 A 仓出库 1,260 件，来源为出库汇总视图。'],
+     ['智能运维','同步任务状态视图','任务 1024 超时，仅读取错误码和时间。'],
+     ['知识库','已发布作业规范 · 仅检索','命中《盘点规范》第 3 节，已校验来源可见范围。']],
+ GitLab:[['智能运维','网关项目 · app/ 与 db/','提交 715d7be 含迁移 0027，运行版本待核实。'],
+         ['知识库','网关项目 · docs/ 公开文档','返回部署手册的授权片段和引用。']],
+ Jenkins:[['智能运维','网关 develop · 构建记录','构建 #17 推送了测试镜像，未取得 Pod 就绪证据。']]
+};
+const roles=['资源管理员 · 陈工','申请人 · 林晓','资源负责人 · 赵工','调用人 · 林晓'];
+const clients=['WorkBuddy · K17','本地 CLI · K18'];
+function resource(name,type,host){
+ const entries=catalog[type]||catalog.db;
+ return {name,type,host,enabled:true,entries:entries.map(([module,range,result])=>({
+  module,range,result,bound:false,grants:clients.map(()=>({status:'未申请',reason:''}))
+ }))};
+}
+const resources=[resource('仓储只读库','MySQL','wh.example.com'),resource('研发代码库','GitLab','git.example.com'),resource('构建中心','Jenkins','ci.example.com')];
+for(const item of resources)for(const e of item.entries){
+ e.bound=true;
+ e.grants[0]={status:'已批准',reason:'示例资源只读访问'};
+}
+let selected=0,scope=0,client=0,tab=0,used=0;
+let limit=20;
+const current=()=>resources[selected];
+const entry=()=>current().entries[scope];
+const grant=()=>entry().grants[client];
+function note(message,fail=false){
+ el('notice').textContent=message;
+ el('notice').classList.toggle('fail',fail);
+}
+function log(action,result,cost=0){
+ const body=el('audit');
+ const seq=body.rows.length+1;
+ const row=body.insertRow(0);
+ for(const value of [seq,roles[tab],current().name+' / '+entry().module,action,result,cost?'＋1':'—']){
+  row.insertCell().textContent=value;
+ }
+ if(cost) track(entry().module,'资源验证');
+ el('usage').textContent='林晓 · 今日成功调用 '+used+' / '+limit+' 次（所有个人连接共享）';
+}
+function change(index){
+ tab=index;
+ note('');
+ render();
+}
+function button(parent,text,fn,style='',disabled=false){
+ const b=document.createElement('button');
+ b.textContent=text;b.onclick=fn;b.className=style;b.disabled=disabled;parent.append(b);
+ return b;
+}
+function render(){
+ const r=current(),e=entry(),g=grant();
+ el('list').replaceChildren();
+ resources.forEach((item,i)=>{
+  const b=button(el('list'),item.name,()=>{selected=i;scope=0;change(0)},i===selected?'current':'');
+  const small=document.createElement('small');
+  small.textContent=item.type+' · '+(item.enabled?'已启用':'已停用')+' · '+item.entries.filter(v=>v.bound).length+' 个绑定';
+  b.append(small);
+ });
+ [...el('tabs').children].forEach((b,i)=>{b.classList.toggle('current',i===tab);b.onclick=()=>change(i)});
+ el('role').textContent=roles[tab];
+ el('summary').textContent=r.name+' · 测试环境 · '+r.host+' · 只读';
+ el('status').textContent=(r.enabled?'启用':'停用')+' / '+(e.bound?'已绑定':'待绑定')+' / '+g.status;
+ el('scope').replaceChildren(...r.entries.map(v=>new Option(v.module+' · '+v.range)));
+ el('scope').selectedIndex=scope;
+ const panel=el('panel');
+ panel.replaceChildren();
+ if(tab){
+  const label=document.createElement('label');
+  label.textContent='个人连接';
+  const select=document.createElement('select');
+  select.id='client';
+  select.replaceChildren(...clients.map(c=>new Option(c)));
+  select.selectedIndex=client;
+  select.onchange=()=>{client=select.selectedIndex;el('identity').selectedIndex=client;change(tab)};
+  label.append(select);panel.append(label);
+ }
+ const hint=document.createElement('p');
+ hint.className='hint';
+ hint.textContent=[
+  '选择已获资源负责人批准的只读范围，再绑定到模块。解除绑定将撤销该范围的全部申请和授权。',
+  '申请仅限当前个人连接。换用另一客户端需单独开通。',
+  '只审批当前模块和连接。通过后可在调用验证中测试。撤销后再次执行会被拒绝。',
+  '模拟调用只读工具。两把个人 Key 共享当日额度，拒绝不计入成功次数。'
+ ][tab];
+ panel.append(hint);
+ const actions=document.createElement('div');
+ actions.className='actions';
+ panel.append(actions);
+ function record(action,result,fail=false,cost=0){
+  log(action+(tab?' · '+clients[client]:''),result,cost);
+  render();note(result,fail);
+ }
+ if(tab===0){
+  button(actions,e.bound?'解除绑定':'绑定模块',()=>{
+   e.bound=!e.bound;
+   if(!e.bound)for(const item of e.grants){item.status='已撤销';item.reason=''}
+   record('模块配置',e.bound?'已绑定，可提交个人申请':'已解除绑定，原授权已撤销');
+  },e.bound?'warn':'primary',!r.enabled&&!e.bound);
+  button(actions,r.enabled?'停用资源':'启用资源',()=>{
+   r.enabled=!r.enabled;
+   record('资源状态',r.enabled?'已启用，恢复有效绑定':'已停用，所有模块暂停访问');
+  });
+ }
+ if(tab===1){
+  const label=document.createElement('label');
+  label.textContent='申请用途';
+  const input=document.createElement('input');
+  input.maxLength=64;input.value=g.reason||'日常工作查询';
+  input.disabled=['待审批','已批准'].includes(g.status);
+  label.append(input);panel.insertBefore(label,actions);
+  button(actions,'提交申请',()=>{
+   if(!input.value.trim())return note('请填写申请用途',true);
+   g.reason=input.value.trim();g.status='待审批';record('申请','待资源负责人审批');
+  },'primary',input.disabled||!r.enabled||!e.bound);
+ }
+ if(tab===2){
+  hint.textContent+=' 申请用途：'+(g.reason||'暂无申请');
+  for(const status of ['已批准','已驳回','已撤销']){
+   const revoke=status==='已撤销';
+   const disabled=revoke?g.status!=='已批准':g.status!=='待审批'||(status==='已批准'&&!r.enabled);
+   button(actions,status.slice(1),()=>{g.status=status;record('审批',status)},status==='已批准'?'primary':'warn',disabled);
+  }
+ }
+ if(tab===3){
+  function invoke(outside){
+   let denied='';
+   if(!connected[client])denied='个人连接已停用';
+   else if(!r.enabled)denied='资源已停用';
+   else if(!e.bound)denied='模块未绑定';
+   else if(g.status!=='已批准')denied='连接授权状态为'+g.status;
+   else if(outside)denied='请求超出已批准的资源范围';
+   else if(used>=limit)denied='员工当日额度已用尽';
+   record(outside?'越权测试':'工具执行',denied?'拒绝 · '+denied:e.result,!!denied,denied?0:1);
+  }
+  button(actions,'模拟调用',()=>invoke(false),'primary');
+  button(actions,'尝试越权访问',()=>invoke(true));
+ }
+}
+el('scope').onchange=()=>{scope=el('scope').selectedIndex;change(tab)};
+el('add').onclick=()=>{el('register').reset();el('formError').textContent='';el('editor').showModal()};
+el('close').onclick=()=>el('editor').close();
+el('register').onsubmit=event=>{
+ event.preventDefault();
+ const form=event.target.elements;
+ const name=form.namedItem('name').value.trim();
+ if(!name||resources.some(r=>r.name===name)){
+  el('formError').textContent='请填写唯一的资源名称';return;
+ }
+ if(form.namedItem('secret').selectedIndex){
+  el('formError').textContent='模拟认证失败，请选择有效凭据引用';return;
+ }
+ selected=resources.push(resource(name,form.namedItem('type').value,form.namedItem('host').value))-1;
+ scope=0;el('editor').close();change(0);
+ log('资源登记','模拟连通性验证通过');note('已登记。请选择模块绑定测试范围。');
+};
+el('reset').onclick=()=>location.reload();
+render();
+</script>
+<dialog id="popup" aria-labelledby="modalTitle"><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="workbench.js"></script>
+</body></html>
